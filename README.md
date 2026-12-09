@@ -153,93 +153,91 @@ Capturas de las pruebas realizadas en SQL Server, Postman/Newman y el frontend d
 
 **Tablas del proyecto en SQL Server**
 
-![Tablas del proyecto en SQL Server](Pruebas/BaseDatos.png)
-
-### Usuario
+![Tablas del proyecto en SQL Server](Pruebas/Capturas/BaseDatos.png)
 
 **POST — Registrar usuario**
 
-![POST — Registrar usuario](Pruebas/CrearUsuario.png)
+![POST — Registrar usuario](Pruebas/Capturas/CrearUsuario.png)
 
 **GET — Consultar lista de usuarios**
 
-![GET — Consultar lista de usuarios](Pruebas/GetAllUsuarios.png)
+![GET — Consultar lista de usuarios](Pruebas/Capturas/GetAllUsuarios.png)
 
 **GET — Consultar usuario por ID**
 
-![GET — Consultar usuario por ID](Pruebas/GetUsuarioByID.png)
+![GET — Consultar usuario por ID](Pruebas/Capturas/GetUsuarioByID.png)
 
 **PUT — Actualizar usuario**
 
-![PUT — Actualizar usuario](Pruebas/UpdateUsuario.png)
+![PUT — Actualizar usuario](Pruebas/Capturas/UpdateUsuario.png)
 
 ### Creador de contenido
 
 **POST — Crear perfil de creador de contenido**
 
-![POST — Crear perfil de creador de contenido](Pruebas/CrearCreadorContenido.png)
+![POST — Crear perfil de creador de contenido](Pruebas/Capturas/CrearCreadorContenido.png)
 
 **GET — Consultar creadores de contenido**
 
-![GET — Consultar creadores de contenido](Pruebas/VerCreadoresContenido.png)
+![GET — Consultar creadores de contenido](Pruebas/Capturas/VerCreadoresContenido.png)
 
 ### Videos
 
 **POST — Registrar video**
 
-![POST — Registrar video](Pruebas/CrearVideo.png)
+![POST — Registrar video](Pruebas/Capturas/CrearVideo.png)
 
 **GET — Consultar videos**
 
-![GET — Consultar videos](Pruebas/VerVideos.png)
+![GET — Consultar videos](Pruebas/Capturas/VerVideos.png)
 
 ### Tarjetas de pago
 
 **POST — Registrar tarjeta de demostración**
 
-![POST — Registrar tarjeta de demostración](Pruebas/CrearTarjeta.png)
+![POST — Registrar tarjeta de demostración](Pruebas/Capturas/CrearTarjeta.png)
 
 **GET — Consultar tarjetas de pago**
 
-![GET — Consultar tarjetas de pago](Pruebas/VerTarjetas.png)
+![GET — Consultar tarjetas de pago](Pruebas/Capturas/VerTarjetas.png)
 
 ### Usuarios menores de edad
 
 **POST — Registrar perfil menor de edad**
 
-![POST — Registrar perfil menor de edad](Pruebas/CrearMenorEdad.png)
+![POST — Registrar perfil menor de edad](Pruebas/Capturas/CrearMenorEdad.png)
 
 **GET — Consultar perfiles menores de edad**
 
-![GET — Consultar perfiles menores de edad](Pruebas/VerMenorEdad.png)
+![GET — Consultar perfiles menores de edad](Pruebas/Capturas/VerMenorEdad.png)
 
 ### Restricción de edad
 
 **Consulta de videos desde un perfil menor de edad**
 
-![Consulta de videos desde un perfil menor de edad](Pruebas/MenorNoPuedeVerTodoLosCOntenidos.png)
+![Consulta de videos desde un perfil menor de edad](Pruebas/Capturas/MenorNoPuedeVerTodoLosCOntenidos.png)
 
 ### CORS — Frontend de simulación
 
 **Antes: origen no permitido (puerto 5500).** El navegador bloquea el acceso a la respuesta.
 
-![CORS antes: origen no permitido](Pruebas/01-CORS-antes.png)
+![CORS antes: origen no permitido](Pruebas/Capturas/01-CORS-antes.png)
 
 **Después: origen permitido (puerto 5501).** El navegador permite leer la respuesta HTTP 200 de OpenAPI.
 
-![CORS después: origen permitido](Pruebas/02-CORS-despues.png)
+![CORS después: origen permitido](Pruebas/Capturas/02-CORS-despues.png)
 
 ### CORS — Encabezados HTTP
 
 Evidencia de la ejecución de la colección de Postman mediante Newman. Se comparan los encabezados de las solicitudes GET y OPTIONS para los orígenes permitido y no permitido.
 
-![Encabezados CORS registrados por Newman](Pruebas/03-Newman-headers-CORS.png)
+![Encabezados CORS registrados por Newman](Pruebas/Capturas/03-Newman-headers-CORS.png)
 
 ### Resultados de pruebas HTTP
 
 El reporte de Newman registra 54 solicitudes ejecutadas, 67 verificaciones y 0 fallos. Incluye operaciones CRUD, casos de error por entidad, validación de claves foráneas, autenticación JWT, restricción por edad y consumo de la API externa.
 
-![Resultados y códigos HTTP registrados por Newman](Pruebas/04-Newman-codigos-HTTP.png)
+![Resultados y códigos HTTP registrados por Newman](Pruebas/Capturas/04-Newman-codigos-HTTP.png)
 
 ## Repositorio Git
 
