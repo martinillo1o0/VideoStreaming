@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación CORS — Backend Video</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#172033;margin:0}
+main{max-width:800px;margin:40px auto;padding:24px}
+section{background:white;border:1px solid #d9dfe8;border-radius:12px;padding:24px}
+label{display:block;margin:12px 0 5px;font-weight:600}
+input,button,select{font:inherit;padding:10px;border:1px solid #b5bfce;border-radius:6px}
+input{width:95%}button{background:#2459a6;color:white;cursor:pointer;margin:12px 0}
+pre{background:#edf1f6;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}
+small{color:#475569}#resultado{font-weight:700}
+</style>
+</head>
+<body><main><h1>Frontend de simulación</h1><section>
+<p>Prueba de origen cruzado en el backend de videos (no utiliza datos personales).</p>
+<p><strong>Origen actual:</strong> <span id="origen"></span></p>
+<label for="base">API</label><input id="base" value="https://localhost:7190">
+<label for="ruta">Prueba</label><select id="ruta">
+<option value="openapi">GET /openapi/v1.json</option>
+<option value="invalid">POST /api/Usuario (datos vacíos)</option>
+<option value="videos">GET /api/Video (sin JWT)</option>
+</select>
+<button id="probar">Enviar solicitud</button>
+<p id="resultado" aria-live="polite">Sin solicitud</p><pre id="respuesta">Aquí se mostrará el resultado real del navegador.</pre>
+<small>5500: origen no permitido. 5501: origen permitido según appsettings.json. Para inspeccionar headers, abre las herramientas de desarrollo → Network.</small>
+</section></main>
+<script>
+const byId = id => document.getElementById(id);
+byId('origen').textContent = location.origin;
+function corsTest(){
+ const base = byId('base').value.replace(/\/$/,'');
+ const choice = byId('ruta').value;
+ const route = choice === 'openapi' ? '/openapi/v1.json' : choice === 'videos' ? '/api/Video' : '/api/Usuario';
+ const options = choice === 'invalid' ? {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'} : {};
+ byId('resultado').textContent='Enviando...';
+ byId('respuesta').textContent='';
+ fetch(base+route, options).then(async response=>{
+   byId('resultado').textContent='Respuesta accesible: HTTP '+response.status;
+   const body=await response.text();
+   byId('respuesta').textContent=choice==='openapi' ? 'OpenAPI recibido correctamente. El navegador permitió leer la respuesta.\n'+body.slice(0,300) : body;
+ }).catch(error=>{
+   byId('resultado').textContent='Solicitud bloqueada o conexión fallida';
+   byId('respuesta').textContent=error.message+'\nComprueba la política CORS, el certificado HTTPS y que la API esté iniciada.';
+ });
+}
+byId('probar').addEventListener('click',corsTest);
+if(new URLSearchParams(location.search).get('auto')==='1') corsTest();
+</script></body></html>
